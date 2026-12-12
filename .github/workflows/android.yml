@@ -29,7 +29,9 @@ jobs:
           gradle-version: '8.9'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -40,7 +42,7 @@ jobs:
           shopt -s nullglob
           archives=( *.zip )
           if [ ${#archives[@]} -eq 0 ]; then
-            echo "Repository root must contain the Amelie's Story project ZIP." >&2
+            echo "Repository root must contain the Android project ZIP." >&2
             exit 1
           fi
           mkdir -p extracted
@@ -61,3 +63,4 @@ jobs:
           name: AmeliesStory-debug-apk
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          
